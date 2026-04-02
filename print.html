@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travis Yeo — Career Profile (Print)</title>
+<style>
+  @page { margin: 0.5in; size: letter; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1a1a2e; line-height: 1.5; font-size: 10.5pt;
+    max-width: 8.5in; margin: 0 auto; padding: 0.5in;
+  }
+
+  .header { text-align: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 3px solid #6c63ff; }
+  .header h1 { font-size: 28pt; color: #1a1a2e; margin-bottom: 4px; letter-spacing: -0.5px; }
+  .header .tagline { font-size: 12pt; color: #6c63ff; font-weight: 600; margin-bottom: 8px; }
+  .header .contact { font-size: 9pt; color: #555; }
+  .header .contact a { color: #6c63ff; text-decoration: none; }
+  .header .summary {
+    font-size: 9.5pt; color: #444; margin-top: 12px;
+    max-width: 6.5in; margin-left: auto; margin-right: auto; line-height: 1.6;
+  }
+
+  .stats {
+    display: flex; justify-content: center; gap: 32px;
+    margin: 16px 0 20px; padding: 12px 0;
+    border-top: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;
+  }
+  .stat { text-align: center; }
+  .stat .num { font-size: 18pt; font-weight: 700; color: #6c63ff; }
+  .stat .label { font-size: 7.5pt; color: #777; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  h2 {
+    font-size: 13pt; color: #6c63ff; text-transform: uppercase;
+    letter-spacing: 1.5px; margin: 20px 0 12px;
+    padding-bottom: 4px; border-bottom: 2px solid #6c63ff;
+    page-break-after: avoid;
+  }
+
+  .role { margin-bottom: 14px; page-break-inside: avoid; }
+  .role-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .role-title { font-size: 11pt; font-weight: 700; }
+  .role-dates { font-size: 9pt; color: #555; }
+  .role-company { font-size: 9.5pt; color: #6c63ff; font-weight: 600; }
+  .role-loc { font-size: 8.5pt; color: #777; margin-bottom: 4px; }
+  .role ul { margin-left: 16px; }
+  .role li { font-size: 9.5pt; margin-bottom: 2px; line-height: 1.5; color: #333; }
+  .role li strong { color: #1a1a2e; }
+  .metric { color: #6c63ff; font-weight: 600; }
+
+  .accomplishments-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    page-break-inside: avoid;
+  }
+  .acc-item { padding: 8px 10px; border: 1px solid #e0e0e0; border-radius: 6px; border-left: 3px solid #6c63ff; }
+  .acc-item h4 { font-size: 9.5pt; color: #1a1a2e; margin-bottom: 2px; }
+  .acc-item .acc-where { font-size: 8pt; color: #6c63ff; margin-bottom: 3px; }
+  .acc-item p { font-size: 8.5pt; color: #555; line-height: 1.45; }
+
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .skill-cat { font-size: 9pt; font-weight: 600; color: #1a1a2e; margin: 8px 0 4px; }
+  .skill-tag {
+    display: inline-block; font-size: 8pt; padding: 2px 8px;
+    border: 1px solid #d0d0d0; border-radius: 4px; color: #333;
+  }
+  .skill-tag.primary { border-color: #6c63ff; color: #6c63ff; background: #f0efff; }
+
+  .edu-item { margin-bottom: 8px; }
+  .edu-item h3 { font-size: 10pt; }
+  .edu-item .edu-sub { font-size: 9pt; color: #6c63ff; }
+  .edu-item .edu-date { font-size: 8.5pt; color: #777; }
+  .edu-item .edu-note { font-size: 8.5pt; color: #555; }
+
+  .footer { text-align: center; margin-top: 24px; padding-top: 12px; border-top: 1px solid #e0e0e0; font-size: 8pt; color: #999; }
+
+  @media print {
+    body { padding: 0; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Travis Yeo</h1>
+  <div class="tagline">Sr. Solutions Architect — AIOps | Observability | Incident Automation</div>
+  <div class="contact">
+    (678) 982-4958 &nbsp;|&nbsp;
+    <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &nbsp;|&nbsp;
+    <a href="https://linkedin.com/in/travis-yeo-8146b714">linkedin.com/in/travis-yeo-8146b714</a> &nbsp;|&nbsp;
+    Roswell, GA (Remote)
+  </div>
+  <div class="summary">
+    12+ years turning complex alert data into clear, actionable incident workflows at enterprise scale.
+    Deep expertise across NOC operations, observability tooling, AIOps, and automation — with a track record
+    of leading tool evaluations, migrations, and process transformations under aggressive deadlines.
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">12+</div><div class="label">Years Experience</div></div>
+  <div class="stat"><div class="num">60%</div><div class="label">Alert Noise Reduction</div></div>
+  <div class="stat"><div class="num">1000+</div><div class="label">Servers Migrated</div></div>
+  <div class="stat"><div class="num">3</div><div class="label">Observability Migrations</div></div>
+</div>
+
+<h2>Experience</h2>
+
+<div class="role">
+  <div class="role-header">
+    <span class="role-title">Sr. Solutions Architect</span>
+    <span class="role-dates">Sep 2023 — Present (2 yrs 8 mos)</span>
+  </div>
+  <div class="role-company">BigPanda</div>
+  <div class="role-loc">Roswell, GA — Remote</div>
+  <ul>
+    <li>Lead hands-on solution design for strategic enterprise accounts, from onboarding through advanced AIOps adoption</li>
+    <li>Design and implement correlation, enrichment, and automation workflows that reduce noise and improve MTTR</li>
+    <li>Enable customers to operationalize BigPanda across ITIL workflows (incident, change, problem)</li>
+    <li>Translate raw telemetry into business and operational context leadership can trust</li>
+    <li>Regularly deliver measurable impact: <span class="metric">40–60% alert noise reduction</span>, faster root cause identification, cleaner incident ownership</li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-header">
+    <span class="role-title">Leader, Business Operations</span>
+    <span class="role-dates">Oct 2021 — Aug 2023 (1 yr 11 mos)</span>
+  </div>
+  <div class="role-company">Cisco — IoT</div>
+  <div class="role-loc">Alpharetta, GA</div>
+  <ul>
+    <li>Provided strategy for automation projects with NOC chatbots and production incident management process</li>
+    <li>Provided Product Manager guidance for high-visibility observability tool projects</li>
+    <li>Led a <span class="metric">4-month migration project</span> from PagerDuty to OpsGenie under hard Jan 31 contract deadline — evaluated 3 tools, navigated corporate security, led tiger team, delivered on time</li>
+    <li>Executed the same migration playbook for <span class="metric">3 observability tools</span> on different occasions</li>
+    <li>Led and completed SSO and One Access configurations to meet security compliance</li>
+    <li>Led POC evaluations for OpsGenie, BigPanda, and other tools</li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-header">
+    <span class="role-title">Sr. NOC Engineer</span>
+    <span class="role-dates">Apr 2018 — Oct 2021 (3 yrs 7 mos)</span>
+  </div>
+  <div class="role-company">Cisco — IoT (Jasper)</div>
+  <div class="role-loc">Alpharetta, GA</div>
+  <ul>
+    <li>Provided leadership and training to Sr. and NOC engineers with process enhancements</li>
+    <li>Led automation efforts: WebEx chat bot integrations, JIRA/Confluence macros, Salesforce reporting</li>
+    <li>Organized NOC knowledge base into centralized Atlassian Confluence Wiki</li>
+    <li>Built metric reports for monthly and Quarterly Business Reviews</li>
+    <li>Administrator over <span class="metric">PagerDuty</span> — drove down MTTA/MTTR, managed on-call escalations</li>
+    <li>Used Python + PagerDuty API REST calls to pull data for architectural decisions</li>
+    <li><strong>POV'd, scoped, and implemented PagerDuty as IoT's first incident response automation solution</strong></li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-header">
+    <span class="role-title">NOC Engineer</span>
+    <span class="role-dates">Sep 2015 — Apr 2018 (2 yrs 7 mos)</span>
+  </div>
+  <div class="role-company">Cisco — Jasper</div>
+  <div class="role-loc">Alpharetta, GA</div>
+  <ul>
+    <li>Ensured stability for Wireless GGSN, AAA Radius, SMS platforms, Core Network and Control Center</li>
+    <li>24/7 NOC team using Splunk, Grafana, Fault Management tools, and custom monitoring</li>
+    <li>Incident management with RCA documents and live external communication for outages and SLA violations</li>
+    <li>Tracked and analyzed outage patterns to identify chronic issues</li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-header">
+    <span class="role-title">Jr. Systems Engineer</span>
+    <span class="role-dates">Jul 2014 — Jul 2015 (1 yr 1 mo)</span>
+  </div>
+  <div class="role-company">InsideSales.com</div>
+  <div class="role-loc">Provo, UT</div>
+  <ul>
+    <li>Set up Alpha, Beta, and Production systems on Gentoo Linux (databases, web servers, Xen VMs)</li>
+    <li>Helped replicate production environment to new Virginia data center — <span class="metric">1,000+ servers in two weeks</span></li>
+    <li>Administered Hadoop big data, managed AWS staging environments</li>
+    <li>Trained 5-7 individuals on NOC responsibilities</li>
+    <li>On-call duties: hardware failures (RAID, HDD, PDU), code release bugs, system failures</li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-header">
+    <span class="role-title">NOC Technician</span>
+    <span class="role-dates">Sep 2013 — Jul 2014 (10 mos)</span>
+  </div>
+  <div class="role-company">InsideSales.com</div>
+  <div class="role-loc">Provo, UT</div>
+  <ul>
+    <li>Monitored servers and network using Nagios, Ganglia, and Linux tools</li>
+    <li>Built the InsideSales NOC team — trained 5-6 technicians</li>
+    <li>Maintained NOC procedures and knowledge repository</li>
+  </ul>
+</div>
+
+<h2>Key Accomplishments</h2>
+<div class="accomplishments-grid">
+  <div class="acc-item">
+    <h4>40–60% Alert Noise Reduction</h4>
+    <div class="acc-where">BigPanda — 2023–Present</div>
+    <p>Measurable noise reduction for enterprise customers through AIOps correlation, enrichment, and automation.</p>
+  </div>
+  <div class="acc-item">
+    <h4>4-Month Tool Migration</h4>
+    <div class="acc-where">Cisco — 2022–2023</div>
+    <p>End-to-end PagerDuty-to-OpsGenie migration under hard deadline. Replicated for 3 total observability tools.</p>
+  </div>
+  <div class="acc-item">
+    <h4>PagerDuty: First Incident Automation</h4>
+    <div class="acc-where">Cisco Jasper — 2018–2021</div>
+    <p>Identified need, ran POV, implemented PagerDuty as IoT's first-ever incident response automation platform.</p>
+  </div>
+  <div class="acc-item">
+    <h4>1,000+ Server Data Center in 2 Weeks</h4>
+    <div class="acc-where">InsideSales — 2014–2015</div>
+    <p>Replicated full production environment to Virginia for site redundancy on an aggressive timeline.</p>
+  </div>
+</div>
+
+<h2>Skills</h2>
+<div class="skill-cat">Core</div>
+<div class="skills-grid">
+  <span class="skill-tag primary">AIOps</span>
+  <span class="skill-tag primary">Incident Management</span>
+  <span class="skill-tag primary">Observability</span>
+  <span class="skill-tag primary">Solutions Architecture</span>
+  <span class="skill-tag primary">Automation</span>
+  <span class="skill-tag primary">ITIL</span>
+  <span class="skill-tag primary">NOC Operations</span>
+</div>
+<div class="skill-cat">Platforms &amp; Tools</div>
+<div class="skills-grid">
+  <span class="skill-tag">BigPanda</span>
+  <span class="skill-tag">PagerDuty</span>
+  <span class="skill-tag">OpsGenie</span>
+  <span class="skill-tag">Splunk</span>
+  <span class="skill-tag">Grafana / Cloud</span>
+  <span class="skill-tag">Nagios / Icinga</span>
+  <span class="skill-tag">Atlassian Suite</span>
+  <span class="skill-tag">Salesforce</span>
+  <span class="skill-tag">AWS</span>
+  <span class="skill-tag">Hadoop</span>
+  <span class="skill-tag">F5</span>
+  <span class="skill-tag">SmartSheets</span>
+</div>
+<div class="skill-cat">Technical</div>
+<div class="skills-grid">
+  <span class="skill-tag">Python</span>
+  <span class="skill-tag">REST APIs</span>
+  <span class="skill-tag">Linux (Gentoo)</span>
+  <span class="skill-tag">Git</span>
+  <span class="skill-tag">SQL/MySQL</span>
+  <span class="skill-tag">PHP</span>
+  <span class="skill-tag">Networking</span>
+  <span class="skill-tag">Telephony</span>
+  <span class="skill-tag">Hardware Ops</span>
+</div>
+
+<h2>Education &amp; Certifications</h2>
+<div class="edu-item">
+  <h3>Brigham Young University</h3>
+  <div class="edu-sub">B.S. Exercise Science | Minor in Psychology</div>
+  <div class="edu-date">2006 – 2013</div>
+</div>
+<div class="edu-item">
+  <h3>Certified BigPanda Operator — Associate Level</h3>
+  <div class="edu-date">Issued Oct 2023</div>
+</div>
+<div class="edu-item">
+  <h3>Certified ScrumMaster (CSM) — Scrum Alliance</h3>
+  <div class="edu-date">Issued Dec 2022 | ID: 1711437</div>
+</div>
+<div class="edu-item">
+  <h3>Cisco DevNet Certification</h3>
+</div>
+<div class="edu-item">
+  <h3>Cisco Security — White Belt + Green Belt</h3>
+</div>
+
+<div class="footer">Travis Yeo — Career Profile — April 2026</div>
+
+</body>
+</html>

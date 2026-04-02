@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travis Yeo — Career Profile</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #242837;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --text: #e4e6f0;
+    --text-muted: #8b8fa3;
+    --border: #2e3348;
+    --glow: rgba(108, 99, 255, 0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    text-align: center;
+    background: linear-gradient(135deg, #1a1d27 0%, #0f1117 50%, #1a1530 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(108,99,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(0,212,170,0.06) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite;
+  }
+  @keyframes drift { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  .hero h1 { font-size: 3rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 8px; }
+  .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .tagline { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 16px; }
+  .hero .contact { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; }
+  .hero .contact a { color: var(--accent); text-decoration: none; }
+  .hero .contact a:hover { text-decoration: underline; }
+  .hero .summary {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 680px; margin: 0 auto 32px; line-height: 1.8;
+  }
+  .stat-row { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat .num {
+    font-size: 2.2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat .label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Tabs */
+  .tabs {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: center; gap: 4px;
+    padding: 12px 20px;
+    background: rgba(15,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none; border: 1px solid transparent;
+    color: var(--text-muted); padding: 8px 20px;
+    border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--surface); }
+  .tab-btn.active { color: var(--accent); border-color: var(--accent); background: var(--glow); }
+  .section { display: none; padding: 40px 20px 80px; max-width: 1000px; margin: 0 auto; }
+  .section.active { display: block; }
+  .section-title {
+    font-size: 1.6rem; font-weight: 700; margin-bottom: 32px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--border);
+  }
+  .section-title span { color: var(--accent); }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative; margin-bottom: 20px;
+    opacity: 0; transform: translateX(-20px);
+    animation: slideIn 0.5s forwards;
+  }
+  .tl-item:nth-child(1){animation-delay:.1s} .tl-item:nth-child(2){animation-delay:.2s}
+  .tl-item:nth-child(3){animation-delay:.3s} .tl-item:nth-child(4){animation-delay:.4s}
+  .tl-item:nth-child(5){animation-delay:.5s} .tl-item:nth-child(6){animation-delay:.6s}
+  .tl-item:nth-child(7){animation-delay:.7s} .tl-item:nth-child(8){animation-delay:.8s}
+  @keyframes slideIn { to { opacity:1; transform:translateX(0); } }
+  .tl-dot {
+    position: absolute; left: -33px; top: 20px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 3px var(--accent); z-index: 1;
+  }
+  .tl-item.current .tl-dot {
+    background: var(--accent2);
+    box-shadow: 0 0 0 3px var(--accent2), 0 0 20px rgba(0,212,170,0.4);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100%{box-shadow:0 0 0 3px var(--accent2),0 0 10px rgba(0,212,170,.3)}
+    50%{box-shadow:0 0 0 5px var(--accent2),0 0 25px rgba(0,212,170,.5)}
+  }
+  .tl-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 24px; cursor: pointer; transition: all 0.3s;
+  }
+  .tl-card:hover { border-color: var(--accent); box-shadow: 0 4px 24px var(--glow); transform: translateY(-2px); }
+  .tl-card.expanded { border-color: var(--accent); }
+  .tl-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .tl-company { font-size: 0.8rem; color: var(--accent2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .tl-role { font-size: 1.15rem; font-weight: 600; }
+  .tl-dates { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+  .tl-duration {
+    display: inline-block; font-size: 0.75rem;
+    background: var(--surface2); padding: 2px 10px; border-radius: 20px; color: var(--accent); margin-top: 4px;
+  }
+  .tl-teaser { color: var(--text-muted); font-size: 0.9rem; margin-top: 10px; }
+  .tl-expand-icon { float: right; color: var(--text-muted); transition: transform 0.3s; font-size: 1.2rem; }
+  .tl-card.expanded .tl-expand-icon { transform: rotate(180deg); color: var(--accent); }
+  .tl-detail {
+    display: none; margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border); animation: fadeIn 0.3s;
+  }
+  .tl-card.expanded .tl-detail { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+  .tl-detail ul { list-style: none; padding: 0; }
+  .tl-detail li {
+    position: relative; padding: 6px 0 6px 20px;
+    color: var(--text); font-size: 0.9rem; line-height: 1.7;
+  }
+  .tl-detail li::before {
+    content: ''; position: absolute; left: 0; top: 14px;
+    width: 8px; height: 8px; border-radius: 2px; background: var(--accent); opacity: 0.6;
+  }
+  .highlight-metric {
+    display: inline-block; background: rgba(0,212,170,0.12);
+    color: var(--accent2); padding: 1px 8px; border-radius: 4px; font-weight: 600;
+  }
+  .tl-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tl-skill {
+    font-size: 0.75rem; background: var(--surface2); color: var(--text-muted);
+    padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border);
+  }
+
+  /* Accomplishments */
+  .acc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .acc-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; transition: all 0.3s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .acc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; border-radius: 12px 12px 0 0;
+  }
+  .acc-card.purple::before { background: linear-gradient(90deg, var(--accent), #9b59b6); }
+  .acc-card.green::before { background: linear-gradient(90deg, var(--accent2), #2ecc71); }
+  .acc-card.red::before { background: linear-gradient(90deg, var(--accent3), #e67e22); }
+  .acc-card.blue::before { background: linear-gradient(90deg, #3498db, var(--accent)); }
+  .acc-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .acc-icon { font-size: 2rem; margin-bottom: 12px; }
+  .acc-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+  .acc-where { font-size: 0.8rem; color: var(--accent2); margin-bottom: 8px; }
+  .acc-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* Skills */
+  .skills-section { display: flex; flex-direction: column; gap: 28px; }
+  .skill-group h3 {
+    font-size: 1rem; color: var(--accent); margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill {
+    padding: 8px 16px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.85rem; transition: all 0.2s; cursor: default;
+  }
+  .skill-pill:hover { border-color: var(--accent); background: var(--glow); transform: translateY(-2px); }
+  .skill-pill.primary { border-color: var(--accent); background: rgba(108,99,255,0.1); color: #a8a2ff; }
+
+  /* Education */
+  .edu-grid { display: flex; flex-direction: column; gap: 20px; }
+  .edu-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; display: flex; gap: 20px; align-items: flex-start;
+  }
+  .edu-icon {
+    font-size: 2rem; width: 50px; height: 50px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface2); border-radius: 10px; flex-shrink: 0;
+  }
+  .edu-info h3 { font-size: 1.05rem; font-weight: 600; }
+  .edu-info .edu-sub { color: var(--accent2); font-size: 0.85rem; margin-top: 2px; }
+  .edu-info .edu-date { color: var(--text-muted); font-size: 0.8rem; margin-top: 4px; }
+  .edu-info .edu-note { color: var(--text-muted); font-size: 0.85rem; margin-top: 6px; }
+
+  /* Career bar */
+  .career-bar {
+    display: flex; gap: 2px; margin-bottom: 40px;
+    border-radius: 8px; overflow: hidden; height: 32px;
+  }
+  .career-seg {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; color: rgba(255,255,255,0.8); font-weight: 600;
+    letter-spacing: 0.5px; cursor: pointer; transition: filter 0.2s;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 8px;
+  }
+  .career-seg:hover { filter: brightness(1.3); }
+  .career-seg.s1 { background: #e67e22; }
+  .career-seg.s2 { background: #9b59b6; }
+  .career-seg.s3 { background: #3498db; }
+  .career-seg.s4 { background: #2ecc71; }
+  .career-seg.s5 { background: var(--accent); }
+  .career-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .footer {
+    text-align: center; padding: 40px; color: var(--text-muted);
+    font-size: 0.8rem; border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .hero { padding: 50px 20px 40px; }
+    .stat-row { gap: 20px; }
+    .stat .num { font-size: 1.6rem; }
+    .tabs { overflow-x: auto; justify-content: flex-start; }
+    .timeline { padding-left: 30px; }
+    .tl-dot { left: -23px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1><span>Travis Yeo</span></h1>
+    <p class="tagline">Sr. Solutions Architect &mdash; AIOps &bull; Observability &bull; Incident Automation</p>
+    <p class="contact">
+      (678) 982-4958 &nbsp;&bull;&nbsp;
+      <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &nbsp;&bull;&nbsp;
+      <a href="https://linkedin.com/in/travis-yeo-8146b714" target="_blank">LinkedIn</a> &nbsp;&bull;&nbsp;
+      Roswell, GA (Remote)
+    </p>
+    <p class="summary">
+      12+ years turning complex alert data into clear, actionable incident workflows at enterprise scale.
+      Deep expertise across NOC operations, observability tooling, AIOps, and automation &mdash;
+      with a track record of leading tool evaluations, migrations, and process transformations under aggressive deadlines.
+      Always looking to innovate and find the best solution for processes, technical challenges, or people-oriented problems.
+    </p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">12+</div><div class="label">Years Experience</div></div>
+      <div class="stat"><div class="num">60%</div><div class="label">Alert Noise Reduction</div></div>
+      <div class="stat"><div class="num">1000+</div><div class="label">Servers Migrated</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Observability Migrations</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" data-tab="timeline">Timeline</button>
+  <button class="tab-btn" data-tab="accomplishments">Accomplishments</button>
+  <button class="tab-btn" data-tab="skills">Skills</button>
+  <button class="tab-btn" data-tab="education">Education &amp; Certs</button>
+</div>
+
+<!-- TIMELINE -->
+<div class="section active" id="timeline">
+  <h2 class="section-title">Career <span>Timeline</span></h2>
+
+  <div class="career-bar">
+    <div class="career-seg s1" style="flex:2" title="InsideSales.com (2013-2015)">InsideSales</div>
+    <div class="career-seg s2" style="flex:2.5" title="Cisco Jasper NOC Engineer (2015-2018)">NOC Engineer</div>
+    <div class="career-seg s3" style="flex:3.5" title="Cisco Sr. NOC Engineer (2018-2021)">Sr. NOC Eng</div>
+    <div class="career-seg s4" style="flex:2" title="Cisco Ops Leadership (2021-2023)">Ops Leader</div>
+    <div class="career-seg s5" style="flex:2.8" title="BigPanda (2023-Present)">Solutions Architect</div>
+  </div>
+  <div class="career-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#e67e22"></div>Early Career &amp; Foundation</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#9b59b6"></div>NOC Operations</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3498db"></div>Sr. NOC &amp; Automation</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2ecc71"></div>Operations Leadership</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Solutions Architecture</div>
+  </div>
+
+  <div class="timeline">
+
+    <!-- BigPanda -->
+    <div class="tl-item current">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <span class="tl-expand-icon">&#9660;</span>
+        <div class="tl-company">BigPanda</div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Sr. Solutions Architect</div>
+            <div class="tl-dates">Sep 2023 &mdash; Present</div>
+            <span class="tl-duration">2 yrs 8 mos &bull; Remote</span>
+          </div>
+        </div>
+        <div class="tl-teaser">Leading AIOps solution design for strategic enterprise accounts &mdash; correlation, enrichment, and automation at scale.</div>
+        <div class="tl-detail">
+          <ul>
+            <li>Lead hands-on solution design for strategic customer accounts, from onboarding through advanced AIOps adoption</li>
+            <li>Design and implement correlation, enrichment, and automation workflows that reduce noise and improve MTTR</li>
+            <li>Enable customers to operationalize BigPanda across ITIL workflows (incident, change, problem)</li>
+            <li>Translate raw telemetry into business and operational context leadership can trust</li>
+            <li>Regularly deliver measurable impact: <span class="highlight-metric">40&ndash;60% alert noise reduction</span>, faster root cause identification, cleaner incident ownership</li>
+            <li>Focus on measurable outcomes over buzzwords &mdash; prioritize signal quality over volume</li>
+            <li>Build solutions that scale across teams, not one-off configurations</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="tl-skill">AIOps</span><span class="tl-skill">Incident Management</span>
+            <span class="tl-skill">Observability</span><span class="tl-skill">ITIL</span>
+            <span class="tl-skill">Correlation &amp; Enrichment</span><span class="tl-skill">Automation</span>
+            <span class="tl-skill">Atlassian Suite</span><span class="tl-skill">BigPanda</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cisco Leader -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <span class="tl-expand-icon">&#9660;</span>
+        <div class="tl-company">Cisco &mdash; IoT</div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Leader, Business Operations</div>
+            <div class="tl-dates">Oct 2021 &mdash; Aug 2023</div>
+            <span class="tl-duration">1 yr 11 mos &bull; Alpharetta, GA</span>
+          </div>
+        </div>
+        <div class="tl-teaser">Led 4-month tool migration under hard deadline, then replicated the playbook across 3 observability tools. Drove automation strategy and product guidance.</div>
+        <div class="tl-detail">
+          <h4 style="color:var(--accent); margin-bottom:10px; font-size:0.9rem;">Strategic Responsibilities</h4>
+          <ul>
+            <li>Provided strategy for automation projects with NOC chatbots and production incident management process</li>
+            <li>Provided Product Manager guidance for high visibility projects around observability tools</li>
+            <li>Provided documentation strategy for better organized training and operational content</li>
+            <li>Led POC evaluations for multiple tools including OpsGenie, BigPanda, and others</li>
+            <li>Led and completed SSO and One Access configurations to meet security compliance</li>
+          </ul>
+          <h4 style="color:var(--accent); margin:16px 0 10px; font-size:0.9rem;">Migration Project &mdash; Completed in 4 Months</h4>
+          <ul>
+            <li><strong>Nov '22:</strong> Accepted ownership, performed business assessment, evaluated 3 incident response tools with POV &amp; feature comparison for IoT requirements. Coordinated executive stakeholder meetings, led negotiation calls with outgoing vendor</li>
+            <li><strong>Dec '22:</strong> Documented full migration plan with milestones against Jan 31 contract deadline. Prioritized security registration through Cisco corporate process. Managed dependencies across teams despite 2-week holiday slowdown</li>
+            <li><strong>Jan '23:</strong> Navigated corporate roadblocks for IoT usage, enabled tiger team for prep work, coordinated and helped implement migration in final two weeks. Maintained continuous downstream communication</li>
+            <li><strong>Feb '23:</strong> Delivered demos, oversaw QA, drove process change discussions, scoped enhancement stages and handed off with full documentation</li>
+            <li>Executed the same migration playbook for <span class="highlight-metric">3 observability tools</span> on different occasions</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="tl-skill">Python</span><span class="tl-skill">Vendor Evaluation</span>
+            <span class="tl-skill">Migration Planning</span><span class="tl-skill">Stakeholder Management</span>
+            <span class="tl-skill">PagerDuty</span><span class="tl-skill">OpsGenie</span>
+            <span class="tl-skill">BigPanda</span><span class="tl-skill">SSO/Security</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cisco Sr. NOC -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <span class="tl-expand-icon">&#9660;</span>
+        <div class="tl-company">Cisco &mdash; IoT (Jasper)</div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Sr. NOC Engineer</div>
+            <div class="tl-dates">Apr 2018 &mdash; Oct 2021</div>
+            <span class="tl-duration">3 yrs 7 mos &bull; Alpharetta, GA</span>
+          </div>
+        </div>
+        <div class="tl-teaser">Led automation efforts, PagerDuty administration, metric reporting, and knowledge base centralization for the IoT NOC.</div>
+        <div class="tl-detail">
+          <ul>
+            <li>Provided leadership and training to Sr. and NOC engineers with process enhancements and execution</li>
+            <li>Led automation efforts including alerting in <span class="highlight-metric">WebEx Chats via bot integrations</span>, JIRA/Confluence macros and filters, and Salesforce reporting</li>
+            <li>Organized the NOC team's knowledge base into centralized storage with Atlassian Confluence Wiki</li>
+            <li>Built and enhanced metric reports capturing essential NOC performance for monthly and Quarterly Business Reviews</li>
+            <li>Administrator over <span class="highlight-metric">PagerDuty</span> &mdash; drove down MTTA and MTTR for high-visibility incidents and events</li>
+            <li>Implemented and maintained on-call escalations for each team</li>
+            <li>Used Python scripts to pull reports and data via <span class="highlight-metric">PagerDuty API REST calls</span> for design and architectural decisions</li>
+            <li>POV'd, scoped, and implemented PagerDuty as IoT's first incident response automation solution</li>
+            <li>Collaborated with wireless carrier partners on network/device interaction troubleshooting</li>
+            <li>Fully automated unit tests per Jasper Software Standards</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="tl-skill">PagerDuty</span><span class="tl-skill">Python</span>
+            <span class="tl-skill">REST APIs</span><span class="tl-skill">Atlassian Suite</span>
+            <span class="tl-skill">Splunk</span><span class="tl-skill">Grafana</span>
+            <span class="tl-skill">Incident Response</span><span class="tl-skill">Mentorship</span>
+            <span class="tl-skill">IoT</span><span class="tl-skill">MTTR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cisco NOC -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <span class="tl-expand-icon">&#9660;</span>
+        <div class="tl-company">Cisco &mdash; Jasper</div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">NOC Engineer</div>
+            <div class="tl-dates">Sep 2015 &mdash; Apr 2018</div>
+            <span class="tl-duration">2 yrs 7 mos &bull; Alpharetta, GA</span>
+          </div>
+        </div>
+        <div class="tl-teaser">24/7 NOC team member ensuring network stability for IoT wireless platforms, core network, and Control Center.</div>
+        <div class="tl-detail">
+          <ul>
+            <li>Ensured network stability for Wireless GGSN, AAA Radius, SMS platforms, Core Network and application software (Control Center)</li>
+            <li>Part of 24/7 NOC team using Fault Management tools, <span class="highlight-metric">Splunk</span>, <span class="highlight-metric">Grafana</span>, and various custom-built monitoring tools</li>
+            <li>Facilitated organized communication between internal teams for incidents, maintenance, and projects</li>
+            <li>Handled incident management providing RCA documents and live external communication for network outages and SLA violations</li>
+            <li>Tracked and analyzed outage patterns leading to identification of chronic issues</li>
+            <li>Coached and mentored staff members on efficient issue handling</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="tl-skill">Splunk</span><span class="tl-skill">Grafana</span>
+            <span class="tl-skill">GGSN/AAA Radius</span><span class="tl-skill">SMS Platforms</span>
+            <span class="tl-skill">RCA</span><span class="tl-skill">Fault Management</span>
+            <span class="tl-skill">SLA Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- InsideSales Jr. Systems Engineer -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <span class="tl-expand-icon">&#9660;</span>
+        <div class="tl-company">InsideSales.com</div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Jr. Systems Engineer</div>
+            <div class="tl-dates">Jul 2014 &mdash; Jul 2015</div>
+            <span class="tl-duration">1 yr 1 mo &bull; Provo, UT</span>
+          </div>
+        </div>
+        <div class="tl-teaser">Stood up data centers, administered Hadoop, managed AWS environments, and trained the NOC team.</div>
+        <div class="tl-detail">
+          <ul>
+            <li>Used <span class="highlight-metric">Gentoo Linux</span> to set up Alpha, Beta, and Production systems including databases, web servers, dialer servers, and Xen virtual machines</li>
+            <li>Assisted in setting up a new data center &mdash; replicated existing production system in Virginia (<span class="highlight-metric">1,000+ servers in two weeks</span>) resulting in full site redundancy</li>
+            <li>Trained 5-7 individuals on NOC responsibilities</li>
+            <li>Administered <span class="highlight-metric">Hadoop</span> big data &mdash; managed import/export jobs, examined and corrected PHP</li>
+            <li>AWS experience: set up staging environments and troubleshot issues</li>
+            <li>Performed on-call duties responding to after-hour alerts &mdash; hardware failures (RAID cards, HDD, PDU), code release bugs, and system failures</li>
+            <li>Collaborated with Sr. Engineer to implement NOC tools in PHP for day-to-day issue resolution</li>
+            <li>Assisted in code for cron jobs, used Git to update file/config changes in Linux</li>
+            <li>Wrote basic SQL queries to pull data from databases</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="tl-skill">Gentoo Linux</span><span class="tl-skill">AWS</span>
+            <span class="tl-skill">Hadoop</span><span class="tl-skill">Xen VMs</span>
+            <span class="tl-skill">PHP</span><span class="tl-skill">SQL</span>
+            <span class="tl-skill">Git</span><span class="tl-skill">Data Center Ops</span>
+            <span class="tl-skill">Hardware</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- InsideSales NOC Tech -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <span class="tl-expand-icon">&#9660;</span>
+        <div class="tl-company">InsideSales.com</div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">NOC Technician</div>
+            <div class="tl-dates">Sep 2013 &mdash; Jul 2014</div>
+            <span class="tl-duration">10 mos &bull; Provo, UT</span>
+          </div>
+        </div>
+        <div class="tl-teaser">Foundation role &mdash; built the NOC team, monitoring with Nagios/Ganglia, security, and knowledge base management.</div>
+        <div class="tl-detail">
+          <ul>
+            <li>Monitored servers and network for performance and security threats using <span class="highlight-metric">Nagios</span>, <span class="highlight-metric">Ganglia</span>, and other Linux tools (Mytop/tmux)</li>
+            <li>First responder to system alerts</li>
+            <li>Maintained procedure and knowledge repository for the NOC</li>
+            <li>Performed network troubleshooting to isolate and diagnose system problems</li>
+            <li>Helped build the InsideSales NOC team by training 5-6 NOC technicians</li>
+            <li>Constantly suggested new ways to improve procedures and policies for handling customer database slowness and software failures</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="tl-skill">Nagios</span><span class="tl-skill">Ganglia</span>
+            <span class="tl-skill">Linux</span><span class="tl-skill">Network Monitoring</span>
+            <span class="tl-skill">Security</span><span class="tl-skill">Documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USANA -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <span class="tl-expand-icon">&#9660;</span>
+        <div class="tl-company">USANA Health Sciences</div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Online Content Assistant</div>
+            <div class="tl-dates">Jul 2013 &mdash; Aug 2013</div>
+            <span class="tl-duration">2 mos &bull; Salt Lake City, UT</span>
+          </div>
+        </div>
+        <div class="tl-teaser">Maintained web content with responsibility over all Mandarin Chinese language pages.</div>
+        <div class="tl-detail">
+          <ul>
+            <li>Maintained web content with specific responsibility over all Mandarin Chinese language pages</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="tl-skill">Web Content</span><span class="tl-skill">Mandarin Chinese</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ACCOMPLISHMENTS -->
+<div class="section" id="accomplishments">
+  <h2 class="section-title">Major <span>Accomplishments</span></h2>
+  <div class="acc-grid">
+
+    <div class="acc-card purple">
+      <div class="acc-icon">&#128200;</div>
+      <div class="acc-title">40&ndash;60% Alert Noise Reduction</div>
+      <div class="acc-where">BigPanda &bull; 2023&ndash;Present</div>
+      <div class="acc-desc">Consistently delivering measurable alert noise reduction for enterprise customers through correlation, enrichment, and automation workflow design &mdash; directly improving MTTR and incident ownership clarity.</div>
+    </div>
+
+    <div class="acc-card green">
+      <div class="acc-icon">&#9889;</div>
+      <div class="acc-title">4-Month Tool Migration Under Hard Deadline</div>
+      <div class="acc-where">Cisco &bull; Nov 2022 &ndash; Feb 2023</div>
+      <div class="acc-desc">Owned end-to-end migration of PagerDuty to OpsGenie under a Jan 31 contract deadline. Evaluated 3 tools, navigated corporate security and SSO processes, led a tiger team through holiday slowdowns, and delivered on time. Then replicated the playbook for 2 more observability tools.</div>
+    </div>
+
+    <div class="acc-card red">
+      <div class="acc-icon">&#128640;</div>
+      <div class="acc-title">PagerDuty: IoT's First Incident Automation</div>
+      <div class="acc-where">Cisco Jasper &bull; 2018&ndash;2021</div>
+      <div class="acc-desc">Identified the need, ran the POV, scoped requirements, and implemented PagerDuty as the first-ever incident response automation solution for Cisco's IoT division. Administered the platform, built on-call escalations, and used Python + PagerDuty API to pull data for architectural decisions.</div>
+    </div>
+
+    <div class="acc-card blue">
+      <div class="acc-icon">&#127959;</div>
+      <div class="acc-title">1,000+ Server Data Center Standup in 2 Weeks</div>
+      <div class="acc-where">InsideSales.com &bull; 2014&ndash;2015</div>
+      <div class="acc-desc">Helped replicate an entire production environment (1,000+ servers) to a new Virginia data center in just two weeks, establishing full site redundancy for the company. Built systems on Gentoo Linux with databases, web servers, dialer servers, and Xen VMs.</div>
+    </div>
+
+    <div class="acc-card purple">
+      <div class="acc-icon">&#129302;</div>
+      <div class="acc-title">ChatOps &amp; Automation Strategy</div>
+      <div class="acc-where">Cisco &bull; 2018&ndash;2023</div>
+      <div class="acc-desc">Introduced automation-first thinking across the ops org. Built WebEx chat bot integrations, JIRA/Confluence macros, Salesforce reporting automation. Later drove NOC chatbot and incident management process strategy as Business Ops Leader.</div>
+    </div>
+
+    <div class="acc-card green">
+      <div class="acc-icon">&#127891;</div>
+      <div class="acc-title">Team Builder &amp; Knowledge Architect</div>
+      <div class="acc-where">InsideSales &amp; Cisco &bull; 2013&ndash;2023</div>
+      <div class="acc-desc">Trained 10+ individuals across multiple roles. Built the InsideSales NOC team from scratch. At Cisco, organized scattered knowledge into a centralized Confluence Wiki and built metric reporting for monthly and QBR reviews. Documentation strategy leader.</div>
+    </div>
+
+    <div class="acc-card red">
+      <div class="acc-icon">&#128203;</div>
+      <div class="acc-title">3 Observability Tool Migrations</div>
+      <div class="acc-where">Cisco &bull; 2021&ndash;2023</div>
+      <div class="acc-desc">Didn't just do it once &mdash; executed the same rigorous migration process (assessment, POV, stakeholder alignment, execution, handoff) for 3 separate observability tools, demonstrating a repeatable, agile-minded approach with a "no quit" attitude.</div>
+    </div>
+
+    <div class="acc-card blue">
+      <div class="acc-icon">&#128272;</div>
+      <div class="acc-title">SSO &amp; Security Compliance</div>
+      <div class="acc-where">Cisco &bull; 2021&ndash;2023</div>
+      <div class="acc-desc">Led and completed SSO and One Access configurations to meet Cisco security compliance requirements across IoT tooling, navigating corporate security processes and approvals.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <h2 class="section-title">Technical <span>Skills</span></h2>
+  <div class="skills-section">
+
+    <div class="skill-group">
+      <h3>Core Expertise</h3>
+      <div class="skill-pills">
+        <span class="skill-pill primary">AIOps</span>
+        <span class="skill-pill primary">Incident Management</span>
+        <span class="skill-pill primary">Observability</span>
+        <span class="skill-pill primary">Solutions Architecture</span>
+        <span class="skill-pill primary">Automation</span>
+        <span class="skill-pill primary">ITIL Workflows</span>
+        <span class="skill-pill primary">NOC Operations</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Platforms &amp; Tools</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">BigPanda</span>
+        <span class="skill-pill">PagerDuty</span>
+        <span class="skill-pill">OpsGenie</span>
+        <span class="skill-pill">Splunk</span>
+        <span class="skill-pill">Grafana / Grafana Cloud</span>
+        <span class="skill-pill">Nagios / Icinga</span>
+        <span class="skill-pill">Atlassian (Confluence, JIRA, Status Page)</span>
+        <span class="skill-pill">Salesforce</span>
+        <span class="skill-pill">Cisco WebEx</span>
+        <span class="skill-pill">SmartSheets</span>
+        <span class="skill-pill">AWS</span>
+        <span class="skill-pill">Hadoop</span>
+        <span class="skill-pill">F5 Firewalls / Load Balancers</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Technical</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">Linux (Gentoo)</span>
+        <span class="skill-pill">Git</span>
+        <span class="skill-pill">SQL / MySQL</span>
+        <span class="skill-pill">PHP</span>
+        <span class="skill-pill">Xen Virtualization</span>
+        <span class="skill-pill">Networking (GGSN, AAA Radius, SMS)</span>
+        <span class="skill-pill">Telephony</span>
+        <span class="skill-pill">Hardware (RAID, HDD, PDU)</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Leadership &amp; Process</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">Stakeholder Management</span>
+        <span class="skill-pill">Vendor Evaluation / POC</span>
+        <span class="skill-pill">Migration Planning</span>
+        <span class="skill-pill">Project Management</span>
+        <span class="skill-pill">Scrum / Agile (CSM)</span>
+        <span class="skill-pill">Mentorship &amp; Training</span>
+        <span class="skill-pill">Cross-Team Collaboration</span>
+        <span class="skill-pill">Documentation Strategy</span>
+        <span class="skill-pill">QBR Reporting</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="skill-pills">
+        <span class="skill-pill">English</span>
+        <span class="skill-pill">Mandarin Chinese</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="section" id="education">
+  <h2 class="section-title">Education &amp; <span>Certifications</span></h2>
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <div class="edu-icon">&#127979;</div>
+      <div class="edu-info">
+        <h3>Brigham Young University</h3>
+        <div class="edu-sub">Bachelor of Science, Exercise Science</div>
+        <div class="edu-date">2006 &ndash; 2013</div>
+        <div class="edu-note">Minor in Psychology</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">&#129520;</div>
+      <div class="edu-info">
+        <h3>Certified BigPanda Operator</h3>
+        <div class="edu-sub">Associate Level &bull; BigPanda</div>
+        <div class="edu-date">Issued Oct 2023</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">&#128736;</div>
+      <div class="edu-info">
+        <h3>Certified ScrumMaster&reg; (CSM&reg;)</h3>
+        <div class="edu-sub">Scrum Alliance &bull; ID: 1711437</div>
+        <div class="edu-date">Issued Dec 2022 &bull; Expired Dec 2024</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">&#128274;</div>
+      <div class="edu-info">
+        <h3>Cisco DevNet Certification</h3>
+        <div class="edu-sub">Cisco</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">&#128737;</div>
+      <div class="edu-info">
+        <h3>Cisco Security &mdash; White Belt + Green Belt</h3>
+        <div class="edu-sub">Cisco Internal Certification</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Travis Yeo &bull; Career Profile &bull; Generated April 2026<br>
+  Sources: LinkedIn profile + resume (merged)
+</div>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function toggleCard(card) { card.classList.toggle('expanded'); }
+
+  const observer = new MutationObserver(mutations => {
+    mutations.forEach(m => {
+      if (m.target.id === 'timeline' && m.target.classList.contains('active')) {
+        document.querySelectorAll('.tl-item').forEach(item => {
+          item.style.animation = 'none';
+          item.offsetHeight;
+          item.style.animation = '';
+        });
+      }
+    });
+  });
+  document.querySelectorAll('.section').forEach(s => observer.observe(s, { attributes: true, attributeFilter: ['class'] }));
+</script>
+
+</body>
+</html>
