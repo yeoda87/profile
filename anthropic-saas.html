@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travis Yeo — Anthropic Enterprise SaaS IT Engineer</title>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#242837;--accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--text:#e4e6f0;--text-muted:#8b8fa3;--border:#2e3348;--glow:rgba(108,99,255,.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.hero{position:relative;padding:70px 40px 50px;text-align:center;background:linear-gradient(135deg,#1a1d27,#0f1117 50%,#1a1530)}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(108,99,255,.08),transparent 50%),radial-gradient(circle at 70% 50%,rgba(0,212,170,.06),transparent 50%);animation:drift 20s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}}
+.hero-content{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.hero .target{font-size:.85rem;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.hero h1{font-size:2.8rem;font-weight:700;letter-spacing:-1px;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tagline{font-size:1.1rem;color:var(--text-muted);margin-bottom:20px;max-width:650px;margin-left:auto;margin-right:auto;line-height:1.7}
+.hero .contact{font-size:.85rem;color:var(--text-muted)}
+.hero .contact a{color:var(--accent);text-decoration:none}
+.tabs{position:sticky;top:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:12px 20px;background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.tab-btn{background:none;border:1px solid transparent;color:var(--text-muted);padding:8px 20px;border-radius:8px;cursor:pointer;font-size:.9rem;transition:all .2s}
+.tab-btn:hover{color:var(--text);background:var(--surface)}
+.tab-btn.active{color:var(--accent);border-color:var(--accent);background:var(--glow)}
+.section{display:none;padding:40px 20px 80px;max-width:1000px;margin:0 auto}
+.section.active{display:block}
+.section-title{font-size:1.5rem;font-weight:700;margin-bottom:28px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.section-title span{color:var(--accent)}
+.mi{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;cursor:pointer;transition:all .3s;overflow:hidden}
+.mi:hover{border-color:var(--accent);box-shadow:0 4px 24px var(--glow)}
+.mi.ex{border-color:var(--accent)}
+.mh{padding:18px 24px;display:flex;align-items:center;gap:16px}
+.dots{display:flex;gap:4px;flex-shrink:0}
+.d{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.d.f{background:var(--accent2)}
+.d.p{background:var(--accent);opacity:.6}
+.mr{flex:1}
+.mr h3{font-size:.95rem;font-weight:600}
+.mr .rl{font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.ma{color:var(--text-muted);transition:transform .3s;font-size:1.2rem}
+.mi.ex .ma{transform:rotate(180deg);color:var(--accent)}
+.md{display:none;padding:0 24px 20px;border-top:1px solid var(--border);margin:0 24px;padding-top:16px}
+.mi.ex .md{display:block}
+.md ul{list-style:none;padding:0}
+.md li{position:relative;padding:5px 0 5px 18px;font-size:.9rem;color:var(--text-muted);line-height:1.7}
+.md li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:2px;background:var(--accent);opacity:.5}
+.ev{color:var(--text);font-weight:500}
+.gn{display:inline-block;background:rgba(255,107,107,.1);color:var(--accent3);padding:2px 10px;border-radius:4px;font-size:.8rem;margin-top:6px}
+.sn{display:inline-block;background:rgba(0,212,170,.1);color:var(--accent2);padding:2px 10px;border-radius:4px;font-size:.8rem;margin-top:6px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.pc:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.3);border-color:var(--accent)}
+.pc h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+.pc .pt{font-size:.75rem;color:var(--accent2);margin-bottom:8px}
+.pc p{font-size:.85rem;color:var(--text-muted);line-height:1.7}
+.pc a{display:inline-block;margin-top:10px;font-size:.8rem;color:var(--accent);text-decoration:none}
+.pc a:hover{text-decoration:underline}
+.pd{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.pc.ex .pd{display:block}
+.pd li{padding:4px 0;font-size:.85rem;color:var(--text-muted);list-style:none}
+.ws{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;line-height:1.8}
+.ws h3{color:var(--accent);font-size:1.1rem;margin-bottom:12px}
+.ws p{color:var(--text-muted);font-size:.95rem;margin-bottom:14px}
+.ws strong{color:var(--text)}
+.footer{text-align:center;padding:40px;color:var(--text-muted);font-size:.8rem;border-top:1px solid var(--border)}
+.footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.hero h1{font-size:2rem}.hero{padding:50px 20px 40px}.tabs{overflow-x:auto;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-content">
+<div class="target">Application Portfolio — Anthropic</div>
+<h1><span>Travis Yeo</span></h1>
+<p class="tagline">Enterprise SaaS IT Engineer<br>12+ years building secure, scalable IT platforms — from NOC to AIOps Solutions Architecture.<br>I've hit the ceiling of admin consoles and started solving problems in code.</p>
+<p class="contact">(678) 982-4958 &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87">GitHub</a></p>
+</div></div>
+
+<div class="tabs">
+<button class="tab-btn active" data-tab="match">Requirements Match</button>
+<button class="tab-btn" data-tab="projects">Relevant Projects</button>
+<button class="tab-btn" data-tab="why">Why Anthropic</button>
+</div>
+
+<div class="section active" id="match">
+<h2 class="section-title">Requirements <span>Match</span></h2>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>8+ years building secure IT systems in complex environments</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">12+ years</span> across InsideSales.com, Cisco Jasper/IoT, and BigPanda</li>
+<li>Environments span IoT network operations, enterprise SaaS platforms, and AIOps at scale</li>
+<li>Led SSO and One Access security compliance configurations at Cisco</li>
+<li>Managed security application registrations through corporate process during tool migrations</li>
+<li>Handled security monitoring from day one as NOC Technician (Nagios, Ganglia)</li>
+</ul><div class="sn">Direct match — 12 years, complex environments throughout</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Built integrations against SaaS APIs, not just configured through consoles</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Python + PagerDuty REST API</span> — pulled reports and data for design and architectural decisions at Cisco</li>
+<li><span class="ev">Configgy</span> — multi-org BigPanda credential and configuration management system (Shell/Git)</li>
+<li><span class="ev">ai-os project</span> — Python integrations against Alpaca Trading API, Discord API, Ollama API, orchestrated via MCP protocol</li>
+<li><span class="ev">ChatOps bot</span> — implemented WebEx bot integrations with JIRA/Confluence APIs</li>
+<li>Personal projects demonstrate going far beyond admin consoles into code-first automation</li>
+</ul><div class="sn">Direct match — API-first approach is a career pattern</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Final escalation tier for platform issues</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">8 years as the escalation point</span> for Cisco IoT — NOC Engineer through Business Operations Leader</li>
+<li>Sr. NOC Engineer: hands-on leadership during network events and incidents, real-time communication</li>
+<li>Handled RCA documents and live external communication for outages and SLA violations</li>
+<li>Currently at BigPanda: the person customers call when standard support can't resolve issues</li>
+<li>Tracked and analyzed outage patterns to identify chronic issues — not just firefighting, but fixing the system</li>
+</ul><div class="sn">Core strength — this is Travis's entire career arc</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d"></div></div><div class="mr"><div class="rl">Required</div><h3>SSO connections and SCIM attribute mappings (application side)</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Led and completed SSO and One Access configurations</span> at Cisco to meet security compliance</li>
+<li>Navigated corporate security registration processes during tool migrations</li>
+<li>At BigPanda: enables customers to operationalize across ITIL workflows involving identity/access integration</li>
+</ul><div class="gn">Honest note: SSO configuration experience is real; SCIM attribute mapping specifically is adjacent, not primary</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Vendor relationships — roadmap influence, escalation paths, engineering dialogue</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Led POC evaluations</span> for OpsGenie, BigPanda, PagerDuty — engineering-level dialogue with sales engineers</li>
+<li>Managed vendor negotiation calls with outgoing solutions during migrations</li>
+<li>Maintained cadence to compare 3 tools within the same month with documented pros/cons</li>
+<li>Coordinated meetings with executive leadership, stakeholders, and end users</li>
+<li>Now on the vendor side at BigPanda — understands both sides of the relationship</li>
+</ul><div class="sn">Unique advantage — has been both the buyer and the vendor</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Strong Candidate</div><h3>M&amp;A / post-acquisition tenant consolidation, migrating platforms</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">3 observability tool migrations</span> — each with full lifecycle: assessment, POV, alignment, execution, handoff</li>
+<li>PagerDuty → OpsGenie migration completed in 4 months under hard contract deadline</li>
+<li>Managed data migration, user migration, downstream team impact, process change</li>
+<li>Built a repeatable migration playbook — systematic approach, not a one-off</li>
+<li><span class="ev">1,000+ server data center replication</span> in 2 weeks at InsideSales</li>
+</ul><div class="sn">Proven migration specialist — 3 SaaS + infrastructure migrations</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d p"></div><div class="d"></div></div><div class="mr"><div class="rl">Required</div><h3>Deep Google Workspace and Slack administration</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li>Extensive admin of adjacent platforms: <span class="ev">Atlassian Suite (Confluence, JIRA, OpsGenie, Status Page), Cisco WebEx, Salesforce</span></li>
+<li>Organized NOC knowledge base into centralized Confluence Wiki — understands collaboration platform architecture</li>
+<li>Built bot integrations in WebEx (Slack-equivalent in Cisco ecosystem)</li>
+<li>ai-os project: Discord bot integration, MCP server configuration — platform admin in code</li>
+</ul><div class="gn">Honest note: Deep operational user of collaboration platforms, but GWorkspace/Slack admin is adjacent experience via Atlassian/WebEx. Pattern transfers — learnable fast.</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Strong Candidate</div><h3>Platform configuration as code — auditable, repeatable, version-controlled</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Configgy</span> (GitHub) — multi-org BigPanda config management in Shell + Git</li>
+<li><span class="ev">ai-os</span> — entire AI OS configured as code: agent definitions, MCP configs, policies, all version-controlled</li>
+<li>Git-based state management throughout personal and professional projects</li>
+<li>Documentation strategy leader at Cisco — built repeatable, auditable processes</li>
+</ul><div class="sn">Direct match — config-as-code is how Travis works by default</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Strong Candidate</div><h3>Transformed traditional IT ops into engineering-driven organizations</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Introduced automation-first thinking</span> to Cisco IoT ops — from manual NOC to chatbots, API-driven reporting, automated incident management</li>
+<li>Implemented PagerDuty as IoT's first-ever incident response automation</li>
+<li>Led WebEx bot integrations, JIRA/Confluence automation, Salesforce reporting automation</li>
+<li>Moved from "monitor and respond" to "automate and prevent" — measurable MTTR improvements</li>
+<li>At BigPanda: helps enterprises make the same transformation (40-60% alert noise reduction)</li>
+</ul><div class="sn">Career-defining pattern — Travis transforms IT ops everywhere he goes</div></div></div>
+</div>
+
+<div class="section" id="projects">
+<h2 class="section-title">Relevant <span>Projects</span></h2>
+<div class="pg">
+<div class="pc" onclick="p(this)"><h3>Configgy</h3><div class="pt">Shell &bull; Git &bull; Multi-Org Config Management</div><p>Multi-org BigPanda credential and configuration management system. SaaS platform config as code — auditable, repeatable, version-controlled.</p><a href="https://github.com/yeoda87/Configgy" target="_blank">View on GitHub &rarr;</a><div class="pd"><li>Manages credentials and configurations across multiple BigPanda organizations</li><li>Git-tracked for full audit trail and rollback capability</li><li>Directly maps to "platform configuration as code"</li></div></div>
+
+<div class="pc" onclick="p(this)"><h3>3 Observability Tool Migrations</h3><div class="pt">Project Management &bull; Vendor Evaluation &bull; Stakeholder Alignment</div><p>Repeatable migration playbook across 3 observability tools at Cisco. Includes 4-month PagerDuty→OpsGenie migration under hard contract deadline.</p><div class="pd"><li>Full lifecycle: assessment → POV → alignment → execution → QA → handoff</li><li>Navigated corporate security, SSO, holiday slowdowns</li><li>Continuous downstream communication across all teams</li><li>Maps to tenant consolidation and platform migration needs</li></div></div>
+
+<div class="pc" onclick="p(this)"><h3>ai-os — Personal AI Operating System</h3><div class="pt">Python &bull; PostgreSQL &bull; pgvector &bull; MCP &bull; Ollama &bull; Claude API</div><p>Full autonomous AI OS with multi-agent orchestration, vector DB, LLM cost routing, and automated trading. Demonstrates API integration at engineering level.</p><a href="https://github.com/yeoda87/ai-os" target="_blank">View on GitHub &rarr;</a><div class="pd"><li>4 specialized agents with single-responsibility architecture</li><li>PostgreSQL + pgvector: 768-dim vectors, hybrid search (RRF)</li><li>Smart LLM routing: Ollama for cheap tasks, Claude for complex reasoning</li><li>Shows the "write Python against APIs" skill this role demands</li></div></div>
+
+<div class="pc" onclick="p(this)"><h3>PagerDuty: Zero to Production</h3><div class="pt">PagerDuty API &bull; Python &bull; On-Call Architecture</div><p>Identified need, ran POV, scoped requirements, and implemented PagerDuty as Cisco IoT's first incident response automation platform.</p><div class="pd"><li>Python scripts with PagerDuty REST API for data-driven decisions</li><li>Designed on-call escalation policies for multiple teams</li><li>Drove down MTTA and MTTR for high-visibility incidents</li><li>Foundational platform that served IoT ops for 5+ years</li></div></div>
+</div></div>
+
+<div class="section" id="why">
+<h2 class="section-title">Why <span>Anthropic</span></h2>
+<div class="ws">
+<h3>My career has been a 12-year arc toward this exact role.</h3>
+<p>I've spent my entire career making operations <strong>safer, more reliable, and more scalable</strong> — first for networks, then for IoT platforms, then for enterprise incident management. At every stop, I've been the person who hits the ceiling of admin consoles and starts writing code. PagerDuty API scripts. Configuration management systems. Multi-agent AI orchestration.</p>
+<p>Anthropic's Enterprise SaaS team is building the collaboration infrastructure that an AI safety company depends on as it scales. That's not just IT — it's <strong>operational trust</strong>. The same thing I've been building for 12 years.</p>
+<p><strong>I've been on both sides of the vendor relationship.</strong> I've evaluated tools, migrated platforms, and managed vendor escalations as a buyer at Cisco. Now at BigPanda, I'm the solutions architect customers call when the admin console stops helping. I understand what Anthropic needs from its SaaS vendors because I've been that vendor.</p>
+<p><strong>I build systems that scale through automation, not headcount.</strong> My ai-os project — a multi-agent AI system with vector DB, cost-optimized LLM routing, and automated trading — demonstrates the engineering rigor this role demands. I don't configure platforms. I program them.</p>
+<p><strong>I care about AI safety because I've seen what happens when operations fail.</strong> NOC work teaches you that reliability isn't optional. Every alert missed, every escalation that breaks, every governance gap — those are real failures. Anthropic's mission resonates because I've spent my career making sure the systems people depend on actually work.</p>
+</div></div>
+
+<div class="footer">Travis Yeo &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; (678) 982-4958 &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87">GitHub</a></div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')})});
+function t(e){e.classList.toggle('ex')}
+function p(e){e.classList.toggle('ex')}
+</script>
+</body>
+</html>

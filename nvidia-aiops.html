@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travis Yeo — NVIDIA AIOps Solution Architect</title>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#242837;--accent:#76b900;--accent2:#00d4aa;--accent3:#ff6b6b;--text:#e4e6f0;--text-muted:#8b8fa3;--border:#2e3348;--glow:rgba(118,185,0,.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.hero{position:relative;padding:70px 40px 50px;text-align:center;background:linear-gradient(135deg,#1a1d27,#0f1117 50%,#152010)}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(118,185,0,.06),transparent 50%),radial-gradient(circle at 70% 50%,rgba(0,212,170,.05),transparent 50%);animation:drift 20s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}}
+.hc{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.hero .tg{font-size:.85rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.hero h1{font-size:2.8rem;font-weight:700;letter-spacing:-1px;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tl{font-size:1.1rem;color:var(--text-muted);margin-bottom:20px;line-height:1.7}
+.hero .ct{font-size:.85rem;color:var(--text-muted)}
+.hero .ct a{color:var(--accent);text-decoration:none}
+.stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin-top:24px}
+.stat{text-align:center}
+.stat .num{font-size:2rem;font-weight:700;color:var(--accent)}
+.stat .label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+
+.tabs{position:sticky;top:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:12px 20px;background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.tb{background:none;border:1px solid transparent;color:var(--text-muted);padding:8px 20px;border-radius:8px;cursor:pointer;font-size:.9rem;transition:all .2s}
+.tb:hover{color:var(--text);background:var(--surface)}
+.tb.active{color:var(--accent);border-color:var(--accent);background:var(--glow)}
+.sec{display:none;padding:40px 20px 80px;max-width:1000px;margin:0 auto}
+.sec.active{display:block}
+.st{font-size:1.5rem;font-weight:700;margin-bottom:28px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.st span{color:var(--accent)}
+
+.mi{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;cursor:pointer;transition:all .3s;overflow:hidden}
+.mi:hover{border-color:var(--accent);box-shadow:0 4px 24px var(--glow)}
+.mi.ex{border-color:var(--accent)}
+.mh{padding:18px 24px;display:flex;align-items:center;gap:16px}
+.dots{display:flex;gap:4px;flex-shrink:0}
+.d{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.d.f{background:var(--accent)}
+.d.p{background:var(--accent);opacity:.5}
+.mr{flex:1}
+.mr h3{font-size:.95rem;font-weight:600}
+.mr .rl{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.ma{color:var(--text-muted);transition:transform .3s;font-size:1.2rem}
+.mi.ex .ma{transform:rotate(180deg);color:var(--accent)}
+.md{display:none;padding:0 24px 20px;border-top:1px solid var(--border);margin:0 24px;padding-top:16px}
+.mi.ex .md{display:block}
+.md ul{list-style:none;padding:0}
+.md li{position:relative;padding:5px 0 5px 18px;font-size:.9rem;color:var(--text-muted);line-height:1.7}
+.md li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:2px;background:var(--accent);opacity:.5}
+.ev{color:var(--text);font-weight:500}
+.sn{display:inline-block;background:rgba(118,185,0,.1);color:var(--accent);padding:2px 10px;border-radius:4px;font-size:.8rem;margin-top:6px}
+
+.ws{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;line-height:1.8}
+.ws h3{color:var(--accent);font-size:1.1rem;margin-bottom:12px}
+.ws p{color:var(--text-muted);font-size:.95rem;margin-bottom:14px}
+.ws strong{color:var(--text)}
+.footer{text-align:center;padding:40px;color:var(--text-muted);font-size:.8rem;border-top:1px solid var(--border)}
+.footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.hero h1{font-size:2rem}.hero{padding:50px 20px 40px}.tabs{overflow-x:auto;justify-content:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="hc">
+<div class="tg">Application Portfolio — NVIDIA</div>
+<h1><span>Travis Yeo</span></h1>
+<p class="tl">AIOps Solution Architect — AI Cluster Resiliency<br>Currently designing AIOps solutions for enterprise. Ready to do it for AI factories.</p>
+<p class="ct">(678) 982-4958 &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87">GitHub</a></p>
+<div class="stats">
+<div class="stat"><div class="num">12+</div><div class="label">Years Experience</div></div>
+<div class="stat"><div class="num">60%</div><div class="label">Alert Noise Reduction</div></div>
+<div class="stat"><div class="num">8+</div><div class="label">Years Networking</div></div>
+<div class="stat"><div class="num">3</div><div class="label">Tool Migrations Led</div></div>
+</div>
+</div></div>
+
+<div class="tabs">
+<button class="tb active" data-tab="match">Requirements Match</button>
+<button class="tb" data-tab="why">Why NVIDIA</button>
+</div>
+
+<div class="sec active" id="match">
+<h2 class="st">Requirements <span>Match</span></h2>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>8+ years networking experience with strong routing/switching expertise</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">12+ years</span> in network operations starting as NOC Technician</li>
+<li>Ensured stability for <span class="ev">Wireless GGSN, AAA Radius, SMS platforms, Core Network</span> at Cisco Jasper</li>
+<li>Part of 24/7 NOC team with aggressive network availability and MTTR objectives</li>
+<li>Hands-on network troubleshooting, isolation, and diagnosis across enterprise environments</li>
+<li>Experience with F5 firewalls/load balancers</li>
+</ul><div class="sn">Direct match — networking is the foundation of Travis's career</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Proficient in Python scripting and automation with strong Linux expertise</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Python + PagerDuty REST API</span> for reporting and architectural decisions at Cisco</li>
+<li><span class="ev">ai-os project:</span> Full Python application — multi-agent orchestration, PostgreSQL integration, API clients, backtesting engine</li>
+<li><span class="ev">Linux since 2014:</span> Gentoo Linux (InsideSales), WSL2 Ubuntu (current), systemd, cron, kernel tuning</li>
+<li>Built ChatOps bots, automated JIRA/Confluence workflows, Salesforce reporting automation</li>
+<li>Shell scripting: Configgy (multi-org config management system in Bash)</li>
+</ul><div class="sn">Direct match — Python and Linux are daily tools</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Proven experience working directly with customers — Systems Engineer or SRE roles</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Current role: Sr. Solutions Architect at BigPanda</span> — hands-on solution design for strategic enterprise accounts</li>
+<li>Partners with SREs, NOCs, and platform teams daily to solve problems at scale</li>
+<li>Provides real-time communication internally and externally during incidents</li>
+<li>Delivers demos, leads POC/POV evaluations, ensures smooth customer onboarding</li>
+<li>Cisco: 8 years of customer-facing incident management and RCA delivery</li>
+</ul><div class="sn">Core strength — customer-facing technical work is Travis's specialty</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required — This is literally Travis's current job</div><h3>Understand requirements and design AIOps-based solutions</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Sr. Solutions Architect at BigPanda (AIOps platform)</span> — this is the job description of his current role</li>
+<li>Designs correlation, enrichment, and automation workflows for enterprise customers</li>
+<li>Delivers <span class="ev">40-60% alert noise reduction</span> and faster root cause identification</li>
+<li>Translates raw telemetry into business and operational context</li>
+<li>Operationalizes AIOps across ITIL workflows (incident, change, problem)</li>
+</ul><div class="sn">Exact match — AIOps solution design is Travis's current title and daily work</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Develop automated workflows for issue detection and root cause analysis</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">BigPanda:</span> Designs alert correlation and enrichment workflows that automate root cause identification</li>
+<li><span class="ev">Cisco:</span> Tracked and analyzed outage patterns to identify chronic issues — not reactive, systematic</li>
+<li>Built automated monitoring with Splunk, Grafana, Nagios, custom tools</li>
+<li>Implemented PagerDuty automation for incident detection and escalation</li>
+<li><span class="ev">ai-os:</span> Built autonomous issue detection (SRE agent monitors system health, PostgreSQL, services)</li>
+</ul><div class="sn">Direct match — automated detection and RCA is a career-long focus</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Technical presentations, hands-on demos, POC/POV deployments</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">BigPanda:</span> Leads hands-on solution design from onboarding through advanced AIOps adoption</li>
+<li><span class="ev">Cisco:</span> Led POC evaluations for OpsGenie, BigPanda, PagerDuty — full demos and feature comparisons</li>
+<li>Delivered demos and oversaw QA during tool migrations</li>
+<li>Coordinated meetings with executive leadership, stakeholders, and end users</li>
+<li>Built metric reports for monthly and Quarterly Business Reviews</li>
+</ul><div class="sn">Direct match — POC/POV and demos are core to current role</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Stand Out</div><h3>Data center infrastructure and cloud architectures</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">InsideSales:</span> Helped replicate 1,000+ server production environment to new Virginia data center in 2 weeks</li>
+<li>Set up systems on Gentoo Linux: databases, web servers, dialer servers, Xen VMs</li>
+<li>AWS experience: staging environments, troubleshooting</li>
+<li>On-call duties: hardware failures (RAID cards, HDD, PDU), system failures</li>
+<li>Hadoop big data administration</li>
+</ul><div class="sn">Direct experience — hands-on data center and cloud work</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Stand Out</div><h3>Network performance monitoring and observability</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Observability is Travis's career theme:</span> Nagios → Splunk → Grafana → PagerDuty → BigPanda</li>
+<li>Built metric reports for NOC performance monitoring</li>
+<li>Led 3 observability tool migrations — deep understanding of the monitoring ecosystem</li>
+<li>Current role: helps enterprises build observability strategies with AIOps</li>
+</ul><div class="sn">Core expertise — observability is the thread through every role</div></div></div>
+
+</div>
+
+<div class="sec" id="why">
+<h2 class="st">Why <span>NVIDIA</span></h2>
+<div class="ws">
+<h3>AIOps for AI clusters is the next evolution of what I already do.</h3>
+<p>At BigPanda, I design AIOps solutions that turn alert noise into actionable incidents for enterprise IT operations. <strong>NVIDIA is asking me to do the same thing for AI factories</strong> — the most complex, highest-stakes infrastructure on the planet. The pattern is identical: massive alert volume → intelligent correlation → automated root cause analysis → resilient operations. The domain changes from enterprise IT to GPU clusters. The skills transfer directly.</p>
+<p><strong>I've spent 12 years at the intersection of observability and operations.</strong> I started monitoring networks with Nagios. I built PagerDuty automation for IoT. I led 3 observability tool migrations. Now I help enterprises reduce alert noise by 40-60%. Each step has been toward more sophisticated, more automated, more AI-driven operations. NVIDIA's AI cluster resiliency work is the natural next step.</p>
+<p><strong>I know how to work with customers to debug hard problems.</strong> As a Solutions Architect, I partner with SREs and NOCs to solve problems that don't have playbooks yet. As a NOC engineer, I was the final escalation tier at 3 AM. That combination — deep technical debugging skill plus customer-facing communication — is exactly what this role needs.</p>
+<p><strong>I also build AI systems myself.</strong> My ai-os project is a multi-agent AI system with vector databases, LLM routing, and autonomous operations. I'm not just selling AIOps — I'm building with the technology. I understand what AI infrastructure needs because I run it.</p>
+</div></div>
+
+<div class="footer">Travis Yeo &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; (678) 982-4958 &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87">GitHub</a></div>
+
+<script>
+document.querySelectorAll('.tb').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')})});
+function t(e){e.classList.toggle('ex')}
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travis Yeo — Anthropic Agentic AI Research Engineer</title>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#242837;--accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--text:#e4e6f0;--text-muted:#8b8fa3;--border:#2e3348;--glow:rgba(108,99,255,.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.hero{position:relative;padding:70px 40px 50px;text-align:center;background:linear-gradient(135deg,#1a1d27,#0f1117 50%,#1a1530)}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(108,99,255,.08),transparent 50%),radial-gradient(circle at 70% 50%,rgba(0,212,170,.06),transparent 50%);animation:drift 20s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}}
+.hc{position:relative;z-index:1;max-width:850px;margin:0 auto}
+.hero .tg{font-size:.85rem;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.hero h1{font-size:2.8rem;font-weight:700;letter-spacing:-1px;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tl{font-size:1.1rem;color:var(--text-muted);margin-bottom:20px;max-width:700px;margin-left:auto;margin-right:auto;line-height:1.7}
+.hero .ct{font-size:.85rem;color:var(--text-muted)}
+.hero .ct a{color:var(--accent);text-decoration:none}
+.honest-box{max-width:700px;margin:24px auto 0;background:rgba(255,107,107,.06);border:1px solid rgba(255,107,107,.2);border-radius:10px;padding:16px 20px;text-align:left}
+.honest-box h4{color:var(--accent3);font-size:.85rem;margin-bottom:6px}
+.honest-box p{color:var(--text-muted);font-size:.85rem;line-height:1.6}
+.honest-box strong{color:var(--text)}
+
+.tabs{position:sticky;top:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:12px 20px;background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.tb{background:none;border:1px solid transparent;color:var(--text-muted);padding:8px 20px;border-radius:8px;cursor:pointer;font-size:.9rem;transition:all .2s}
+.tb:hover{color:var(--text);background:var(--surface)}
+.tb.active{color:var(--accent);border-color:var(--accent);background:var(--glow)}
+.sec{display:none;padding:40px 20px 80px;max-width:1000px;margin:0 auto}
+.sec.active{display:block}
+.st{font-size:1.5rem;font-weight:700;margin-bottom:28px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.st span{color:var(--accent)}
+
+/* Project showcase (big feature cards) */
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:24px;overflow:hidden}
+.feat-head{padding:28px 28px 20px;cursor:pointer}
+.feat-head:hover{background:var(--surface2)}
+.feat-label{font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.feat h3{font-size:1.3rem;font-weight:700;margin-bottom:6px}
+.feat .ft{font-size:.8rem;color:var(--accent);margin-bottom:10px}
+.feat .fd{color:var(--text-muted);font-size:.9rem;line-height:1.7}
+.feat-body{display:none;padding:0 28px 24px;border-top:1px solid var(--border);margin-top:0;padding-top:20px}
+.feat.ex .feat-body{display:block}
+.feat-body h4{color:var(--accent);font-size:.9rem;margin:14px 0 8px}
+.feat-body h4:first-child{margin-top:0}
+.feat-body ul{list-style:none;padding:0}
+.feat-body li{position:relative;padding:4px 0 4px 18px;font-size:.88rem;color:var(--text-muted);line-height:1.7}
+.feat-body li::before{content:'';position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:2px;background:var(--accent);opacity:.5}
+.feat-body .hl{color:var(--accent2);font-weight:600}
+.feat-link{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--accent);text-decoration:none}
+.feat-link:hover{text-decoration:underline}
+.expand-hint{font-size:.8rem;color:var(--text-muted);float:right}
+
+/* Mapping grid */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.mg{grid-template-columns:1fr}}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.mc h4{font-size:.9rem;font-weight:600;margin-bottom:6px;color:var(--accent)}
+.mc p{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+.mc .ev{color:var(--text);font-weight:500}
+
+.ws{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;line-height:1.8}
+.ws h3{color:var(--accent);font-size:1.1rem;margin-bottom:12px}
+.ws p{color:var(--text-muted);font-size:.95rem;margin-bottom:14px}
+.ws strong{color:var(--text)}
+.footer{text-align:center;padding:40px;color:var(--text-muted);font-size:.8rem;border-top:1px solid var(--border)}
+.footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.hero h1{font-size:2rem}.hero{padding:50px 20px 40px}.tabs{overflow-x:auto;justify-content:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="hc">
+<div class="tg">Application Portfolio — Anthropic</div>
+<h1><span>Travis Yeo</span></h1>
+<p class="tl">Agentic AI Research Engineer<br>I built a production multi-agent AI operating system from scratch. This is that project.</p>
+<p class="ct">(678) 982-4958 &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87/ai-os">github.com/yeoda87/ai-os</a></p>
+<div class="honest-box">
+<h4>Honest positioning</h4>
+<p>My background is in <strong>operations engineering and AIOps</strong>, not ML research. I don't have experience with large-scale RL on language models or model finetuning. What I do have is a <strong>production multi-agent system I designed and built from scratch</strong> — the exact kind of project this role asks candidates to share. I'm applying because the job description says "share a project built on LLMs that showcases your skill at getting them to do complex tasks." This is mine.</p>
+</div>
+</div></div>
+
+<div class="tabs">
+<button class="tb active" data-tab="project">The Project: ai-os</button>
+<button class="tb" data-tab="mapping">Requirements Mapping</button>
+<button class="tb" data-tab="why">Why This Role</button>
+</div>
+
+<!-- PROJECT SHOWCASE -->
+<div class="sec active" id="project">
+<h2 class="st">The Project: <span>ai-os</span></h2>
+<p style="color:var(--text-muted);font-size:.95rem;margin-bottom:28px;line-height:1.7">A complete autonomous AI operating system with multi-agent orchestration, vector database knowledge base, cost-optimized LLM routing, evaluation framework, and an algorithmic trading system — all built on Claude and open-source LLMs.</p>
+
+<div class="feat" onclick="f(this)">
+<div class="feat-head">
+<div class="feat-label">Agent Architecture</div>
+<h3>LoveMachine Director + 4 Specialized Agents</h3>
+<div class="ft">Python &bull; Claude API &bull; Ollama &bull; MCP Protocol &bull; PostgreSQL</div>
+<div class="fd">Central orchestrator routes tasks to specialized agents (Kamaji, Kondo, Venca, SRE), each with single-responsibility design. Brain-first decision making — search context before acting.</div>
+<span class="expand-hint">Click to expand &darr;</span>
+</div>
+<div class="feat-body">
+<h4>Agent Definitions</h4>
+<ul>
+<li><span class="hl">LoveMachine (Director)</span> — Routes tasks, manages autonomous operations with human-in-the-loop oversight, logs all costs and decisions</li>
+<li><span class="hl">Kamaji (Project Manager)</span> — GSD workflow, structured file routing, milestone tracking</li>
+<li><span class="hl">Kondo (Cleanup)</span> — Prunes orphans, consolidates duplicates, archives stale work</li>
+<li><span class="hl">Venca (Knowledge Writer)</span> — Single-writer authority to brain DB, records decisions, prevents conflicts</li>
+<li><span class="hl">SRE (Operations)</span> — System health, PostgreSQL/pgvector, WSL2/Linux, cron jobs, CLI tools</li>
+</ul>
+<h4>Design Decisions</h4>
+<ul>
+<li>Single-responsibility per agent prevents scope creep and improves reliability</li>
+<li>Venca as single writer to the brain prevents duplicate/conflicting knowledge entries</li>
+<li>Model selection strategy: Haiku (cheap agents), Sonnet (reasoning), Opus (hard problems)</li>
+<li>Human-in-the-loop oversight for high-impact decisions</li>
+</ul>
+<a href="https://github.com/yeoda87/ai-os" target="_blank" class="feat-link">View on GitHub &rarr;</a>
+</div></div>
+
+<div class="feat" onclick="f(this)">
+<div class="feat-head">
+<div class="feat-label">Memory &amp; Context</div>
+<h3>Open Brain: PostgreSQL + pgvector Hybrid Search</h3>
+<div class="ft">768-dim Vectors &bull; Full-Text Search &bull; RRF Ranking &bull; JSONB Metadata</div>
+<div class="fd">Vector + keyword hybrid search knowledge base with semantic embeddings (nomic-embed-text), full-text search (tsvector), and Reciprocal Rank Fusion ranking. All access via MCP protocol.</div>
+<span class="expand-hint">Click to expand &darr;</span>
+</div>
+<div class="feat-body">
+<h4>Architecture</h4>
+<ul>
+<li><span class="hl">768-dimensional vector embeddings</span> via nomic-embed-text (local Ollama)</li>
+<li><span class="hl">Three search modes:</span> Semantic (vector similarity), Keyword (full-text tsvector), Hybrid (RRF)</li>
+<li>JSONB metadata with extracted tags, people, action items, type</li>
+<li>Metadata extraction via local Ollama LLM — parallel with embedding generation</li>
+<li>All queries via MCP protocol (stdio transport) — any AI client can access</li>
+</ul>
+<h4>Relevance to Agentic AI</h4>
+<ul>
+<li>This is a <span class="hl">working agent memory system</span> — the hardest unsolved problem in long-horizon agentic tasks</li>
+<li>Hybrid search solves the "semantic vs exact" retrieval tradeoff</li>
+<li>MCP as the access layer means the brain is model-agnostic — future-proof</li>
+</ul>
+</div></div>
+
+<div class="feat" onclick="f(this)">
+<div class="feat-head">
+<div class="feat-label">Cost Optimization</div>
+<h3>Smart LLM Router — $0.10-0.30/month for daily operations</h3>
+<div class="ft">Ollama (Local) &bull; Claude API &bull; Cost Ledger &bull; Task-Based Routing</div>
+<div class="fd">Intelligent routing: pure code tasks → no AI, daily summaries → Ollama (local, $0), complex reasoning → Claude API (only when justified). Full cost logging.</div>
+<span class="expand-hint">Click to expand &darr;</span>
+</div>
+<div class="feat-body">
+<ul>
+<li><span class="hl">Three-tier routing:</span> No AI → Local Ollama (llama3.1:8b) → Claude API</li>
+<li>Cost ledger tracks every API call with model, tokens, and cost</li>
+<li>Monthly operational cost: ~$0.10-0.30 for daily operations</li>
+<li>This is a solved version of the "how do we make agents cost-effective at scale" problem</li>
+</ul>
+</div></div>
+
+<div class="feat" onclick="f(this)">
+<div class="feat-head">
+<div class="feat-label">Evaluation Framework</div>
+<h3>Eval System: Benchmarking Local LLMs Against Claude</h3>
+<div class="ft">Python &bull; Claude-as-Judge &bull; Multi-Dimensional Grading</div>
+<div class="fd">Benchmarks local Ollama responses against reference answers. Grading dimensions: Accuracy, Actionability, Conciseness, Trading Knowledge. Uses Claude as judge (meta-evaluation).</div>
+<span class="expand-hint">Click to expand &darr;</span>
+</div>
+<div class="feat-body">
+<ul>
+<li><span class="hl">Multi-dimensional grading:</span> Accuracy, Actionability, Conciseness, domain-specific knowledge</li>
+<li><span class="hl">Claude-as-judge:</span> Uses Claude to evaluate Ollama outputs — model-based evaluation</li>
+<li>Outputs score cards, benchmark summaries, result archives</li>
+<li>Directly relevant to "design and implement rigorous quantitative benchmarks" responsibility</li>
+</ul>
+</div></div>
+
+<div class="feat" onclick="f(this)">
+<div class="feat-head">
+<div class="feat-label">Applied Agent System</div>
+<h3>Warrior Trader: Autonomous Algorithmic Trading</h3>
+<div class="ft">Python &bull; Alpaca API &bull; WebSocket &bull; Pandas &bull; Backtesting Engine</div>
+<div class="fd">Real algorithmic trading platform with pre-market scanner, 3 entry strategies, backtesting engine with parameter optimization, live WebSocket monitoring, and autonomous daily scheduler. Not a toy — handles real money.</div>
+<span class="expand-hint">Click to expand &darr;</span>
+</div>
+<div class="feat-body">
+<h4>System Components</h4>
+<ul>
+<li><span class="hl">Pre-market scanner:</span> Polls Alpaca API, applies 5-pillar filter (price, float, relative volume, daily change, catalyst)</li>
+<li><span class="hl">3 entry strategies:</span> Gap-and-Go, Bull Flag, VWAP Break — each with indicator validation</li>
+<li><span class="hl">Backtesting engine:</span> Bar-by-bar walk-forward simulation, partial exits, breakeven stops, ATR-based risk</li>
+<li><span class="hl">Parameter optimizer:</span> Sweep on entry/exit thresholds, indicator settings, outputs best configs</li>
+<li><span class="hl">Live monitor:</span> Real-time WebSocket 1-min candles, auto-generates entry signals</li>
+<li><span class="hl">Autonomous scheduler:</span> 08:00 scan → 09:25 watchlist → 09:30 trade → 16:00 report</li>
+</ul>
+<h4>Why It Matters for This Role</h4>
+<ul>
+<li>This is a <span class="hl">real autonomous agent operating in a high-stakes domain</span> — not a chatbot demo</li>
+<li>Demonstrates end-to-end agent design: perception (scanner), decision (strategy), action (execution), evaluation (backtest)</li>
+<li>Shows comfort with quantitative benchmarking and rigorous evaluation</li>
+</ul>
+</div></div>
+
+</div>
+
+<!-- REQUIREMENTS MAPPING -->
+<div class="sec" id="mapping">
+<h2 class="st">Requirements <span>Mapping</span></h2>
+
+<div class="mg">
+<div class="mc"><h4>Complex agentic systems using LLMs</h4><p><span class="ev">ai-os:</span> Multi-agent orchestration with 4 specialized agents, director pattern, MCP protocol, brain-first decision making. Production system, not a prototype.</p></div>
+<div class="mc"><h4>Software engineering experience</h4><p><span class="ev">12+ years:</span> Python, REST APIs, PostgreSQL, Linux, Git, automation. Built data center infra (1000+ servers), SaaS integrations, trading systems.</p></div>
+<div class="mc"><h4>Prompting &amp; building products with LLMs</h4><p><span class="ev">ai-os agent definitions</span> are prompt engineering artifacts. Each agent has carefully designed system prompts, tool restrictions, and behavioral guardrails. LLM router is prompt-aware.</p></div>
+<div class="mc"><h4>Communication skills</h4><p><span class="ev">Solutions Architect at BigPanda:</span> Translates complex AIOps concepts to C-suite. Led stakeholder meetings at Cisco. Trained 10+ engineers. Documentation strategy leader.</p></div>
+<div class="mc"><h4>Design novel agent harness</h4><p><span class="ev">LoveMachine director pattern:</span> Novel orchestration design — brain-first routing, single-writer knowledge authority, cost-optimized multi-backend LLM selection. Outperforms naive single-agent approaches.</p></div>
+<div class="mc"><h4>Agent affordances for new capabilities</h4><p><span class="ev">MCP-based brain:</span> Any AI client can query the knowledge base. Custom skills (/daily, /brain:spark). Discord bot for async capture. These are affordances that unlock capabilities.</p></div>
+<div class="mc"><h4>Build evaluation framework</h4><p><span class="ev">evals/grader.py:</span> Multi-dimensional scoring, Claude-as-judge, benchmark summaries, result archives. Also: warrior-trader backtesting engine is a rigorous quantitative eval system.</p></div>
+<div class="mc"><h4>Pair programming</h4><p><span class="ev">Career-long pattern:</span> Collaborated with Sr. Engineers on NOC tools, paired with Python developer on ChatOps bot, works daily with Claude Code as a pair programming partner.</p></div>
+</div>
+
+<div style="margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px">
+<h3 style="color:var(--accent3);font-size:1rem;margin-bottom:10px">Where I'm Growing</h3>
+<div class="mg" style="margin-top:12px">
+<div class="mc" style="border-color:rgba(255,107,107,.3)"><h4 style="color:var(--accent3)">Large-scale RL on language models</h4><p>No direct experience with RLHF/RLAIF training pipelines. My exposure is as a power user of the resulting models, not a trainer.</p></div>
+<div class="mc" style="border-color:rgba(255,107,107,.3)"><h4 style="color:var(--accent3)">Model finetuning</h4><p>Haven't finetuned models. My approach has been prompt engineering + tool design + architecture — making base models work harder through better harness design.</p></div>
+</div>
+</div>
+</div>
+
+<!-- WHY -->
+<div class="sec" id="why">
+<h2 class="st">Why <span>This Role</span></h2>
+<div class="ws">
+<h3>I built the thing you're asking candidates to show you.</h3>
+<p>The job description says: <em>"Share a project built on LLMs that showcases your skill at getting them to do complex tasks."</em> That's ai-os — a multi-agent system with memory, context management, cost-optimized routing, evaluation, and a real autonomous trading subsystem. I didn't build this for an application. I built it because <strong>I believe agents are the future and I wanted to understand them by building one.</strong></p>
+<p><strong>What I bring that's different from an ML researcher:</strong> 12 years of production operations experience. I know what it's like when systems fail at 3 AM. I know what "reliable" actually means in production. I know how to design systems that degrade gracefully, that communicate their state clearly, that scale without surprises. That operational intuition is what makes agents <em>work</em> in the real world — not just on benchmarks.</p>
+<p><strong>My AIOps background is directly relevant.</strong> At BigPanda, I design systems that correlate thousands of alerts into actionable incidents using AI. That's multi-agent coordination at enterprise scale. The pattern of "many signals → intelligent routing → coherent action" is the same pattern agentic AI needs to solve.</p>
+<p><strong>I'm a builder.</strong> ai-os, warrior-trader, Configgy, ChatOps bots, PagerDuty automation, 3 tool migrations — I don't just theorize. I ship. And I do it with the kind of engineering rigor (version control, cost tracking, evaluation, documentation) that production AI systems demand.</p>
+<p>I know this is a stretch. But the posting says "we encourage you to apply even if you do not believe you meet every single qualification." I'm taking that seriously.</p>
+</div></div>
+
+<div class="footer">Travis Yeo &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; (678) 982-4958 &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87/ai-os">GitHub: ai-os</a></div>
+
+<script>
+document.querySelectorAll('.tb').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')})});
+function f(e){e.classList.toggle('ex')}
+</script>
+</body>
+</html>

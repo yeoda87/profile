@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travis Yeo — NVIDIA AI Factory Solution Architect</title>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#242837;--accent:#76b900;--accent2:#00d4aa;--accent3:#ff6b6b;--text:#e4e6f0;--text-muted:#8b8fa3;--border:#2e3348;--glow:rgba(118,185,0,.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.hero{position:relative;padding:70px 40px 50px;text-align:center;background:linear-gradient(135deg,#1a1d27,#0f1117 50%,#152010)}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(118,185,0,.06),transparent 50%),radial-gradient(circle at 70% 50%,rgba(0,212,170,.05),transparent 50%);animation:drift 20s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}}
+.hc{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.hero .tg{font-size:.85rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.hero h1{font-size:2.8rem;font-weight:700;letter-spacing:-1px;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tl{font-size:1.1rem;color:var(--text-muted);margin-bottom:20px;line-height:1.7;max-width:700px;margin-left:auto;margin-right:auto}
+.hero .ct{font-size:.85rem;color:var(--text-muted)}
+.hero .ct a{color:var(--accent);text-decoration:none}
+.honest-box{max-width:700px;margin:24px auto 0;background:rgba(118,185,0,.06);border:1px solid rgba(118,185,0,.2);border-radius:10px;padding:16px 20px;text-align:left}
+.honest-box h4{color:var(--accent);font-size:.85rem;margin-bottom:6px}
+.honest-box p{color:var(--text-muted);font-size:.85rem;line-height:1.6}
+.honest-box strong{color:var(--text)}
+
+.tabs{position:sticky;top:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:12px 20px;background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.tb{background:none;border:1px solid transparent;color:var(--text-muted);padding:8px 20px;border-radius:8px;cursor:pointer;font-size:.9rem;transition:all .2s}
+.tb:hover{color:var(--text);background:var(--surface)}
+.tb.active{color:var(--accent);border-color:var(--accent);background:var(--glow)}
+.sec{display:none;padding:40px 20px 80px;max-width:1000px;margin:0 auto}
+.sec.active{display:block}
+.st{font-size:1.5rem;font-weight:700;margin-bottom:28px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.st span{color:var(--accent)}
+
+.mi{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;cursor:pointer;transition:all .3s;overflow:hidden}
+.mi:hover{border-color:var(--accent);box-shadow:0 4px 24px var(--glow)}
+.mi.ex{border-color:var(--accent)}
+.mh{padding:18px 24px;display:flex;align-items:center;gap:16px}
+.dots{display:flex;gap:4px;flex-shrink:0}
+.d{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.d.f{background:var(--accent)}
+.d.p{background:var(--accent);opacity:.5}
+.mr{flex:1}
+.mr h3{font-size:.95rem;font-weight:600}
+.mr .rl{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.ma{color:var(--text-muted);transition:transform .3s;font-size:1.2rem}
+.mi.ex .ma{transform:rotate(180deg);color:var(--accent)}
+.md{display:none;padding:0 24px 20px;border-top:1px solid var(--border);margin:0 24px;padding-top:16px}
+.mi.ex .md{display:block}
+.md ul{list-style:none;padding:0}
+.md li{position:relative;padding:5px 0 5px 18px;font-size:.9rem;color:var(--text-muted);line-height:1.7}
+.md li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:2px;background:var(--accent);opacity:.5}
+.ev{color:var(--text);font-weight:500}
+.sn{display:inline-block;background:rgba(118,185,0,.1);color:var(--accent);padding:2px 10px;border-radius:4px;font-size:.8rem;margin-top:6px}
+.gn{display:inline-block;background:rgba(255,107,107,.1);color:var(--accent3);padding:2px 10px;border-radius:4px;font-size:.8rem;margin-top:6px}
+
+.ws{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;line-height:1.8}
+.ws h3{color:var(--accent);font-size:1.1rem;margin-bottom:12px}
+.ws p{color:var(--text-muted);font-size:.95rem;margin-bottom:14px}
+.ws strong{color:var(--text)}
+.footer{text-align:center;padding:40px;color:var(--text-muted);font-size:.8rem;border-top:1px solid var(--border)}
+.footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.hero h1{font-size:2rem}.hero{padding:50px 20px 40px}.tabs{overflow-x:auto;justify-content:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="hc">
+<div class="tg">Application Portfolio — NVIDIA Partner Network</div>
+<h1><span>Travis Yeo</span></h1>
+<p class="tl">Solution Architect — AI Factory / Agentic AI<br>12+ years solving complex infrastructure problems at scale. Ready to help partners build AI factories.</p>
+<p class="ct">(678) 982-4958 &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87">GitHub</a></p>
+<div class="honest-box">
+<h4>Where I stand</h4>
+<p>My background is <strong>solutions architecture + operations engineering</strong>, not HPC/GPU cluster management. I don't have direct InfiniBand or Slurm experience. What I bring is <strong>12 years of solving unsolved infrastructure problems</strong>, deep Python/Linux skills, hands-on data center experience, and a personal AI system that demonstrates I understand the technology stack at an engineering level. I learn fast — I went from NOC Technician to Solutions Architect by never turning down a hard problem.</p>
+</div>
+</div></div>
+
+<div class="tabs">
+<button class="tb active" data-tab="match">Requirements Match</button>
+<button class="tb" data-tab="why">Why NVIDIA</button>
+</div>
+
+<div class="sec active" id="match">
+<h2 class="st">Requirements <span>Match</span></h2>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d p"></div><div class="d"></div></div><div class="mr"><div class="rl">Required</div><h3>Track record with AI and HPC clusters, on-prem and cloud</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Data center experience:</span> Helped replicate 1,000+ server production environment at InsideSales in 2 weeks</li>
+<li><span class="ev">Cloud:</span> AWS staging environments, troubleshooting, Hadoop big data administration</li>
+<li><span class="ev">ai-os:</span> Runs a personal AI system — PostgreSQL + pgvector, Ollama local LLMs, multi-agent orchestration</li>
+<li>8 years managing IoT infrastructure at Cisco — large-scale distributed systems</li>
+</ul><div class="gn">Honest note: Strong infrastructure and cloud experience. HPC/GPU cluster management specifically is new territory — but the operational patterns transfer.</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d p"></div><div class="d"></div></div><div class="mr"><div class="rl">Required</div><h3>4+ years with Docker, Slurm, Kubernetes, Ansible</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Docker:</span> ai-os is Docker-aware, containerized development workflows</li>
+<li><span class="ev">Linux system administration:</span> Gentoo Linux builds, systemd services, cron scheduling, kernel tuning</li>
+<li><span class="ev">Automation:</span> Ansible-adjacent automation experience through scripted infrastructure management</li>
+<li>Git-based configuration management (Configgy)</li>
+</ul><div class="gn">Honest note: Docker experience is real. Kubernetes and Slurm are gaps — but container orchestration concepts are familiar from managing distributed IoT infrastructure. Ready to ramp.</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Hands-on network, storage, cluster configuration and debugging</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Networking:</span> 12+ years — GGSN, AAA Radius, SMS platforms, core network, F5 load balancers</li>
+<li><span class="ev">Storage:</span> Hardware-level — RAID cards, HDD replacement, PDU management at InsideSales</li>
+<li><span class="ev">Cluster config:</span> Set up Alpha, Beta, Production systems including databases, web servers, Xen VMs</li>
+<li><span class="ev">Debugging:</span> Final escalation tier for 8 years at Cisco — full-stack troubleshooting</li>
+</ul><div class="sn">Direct match — hands-on infrastructure debugging is a core skill</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Required</div><h3>Strong analytical and problem-solving skills, ability to articulate</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Solutions Architect:</span> Translates complex AIOps to C-suite executives daily</li>
+<li>Led stakeholder presentations for tool migrations at Cisco — executives to end users</li>
+<li>Built QBR metric reports that made NOC performance visible to leadership</li>
+<li>Documentation strategy leader — created centralized Confluence Wiki from scattered knowledge</li>
+<li>Trained 10+ engineers across multiple roles</li>
+</ul><div class="sn">Core strength — communication is what makes Travis a Solutions Architect, not just an engineer</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Stand Out</div><h3>Strong coding and debugging — Python, Bash, Linux</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Python:</span> PagerDuty API scripts, ai-os (multi-agent system, trading engine, vector DB integration), evaluation framework</li>
+<li><span class="ev">Bash:</span> Configgy (multi-org config management system), automation scripts throughout career</li>
+<li><span class="ev">Linux:</span> Gentoo builds from source, WSL2 Ubuntu with kernel tuning, systemd services, cron jobs</li>
+<li>SQL, PHP, Git — full-stack debugging capability</li>
+</ul><div class="sn">Direct match — Python and Linux are daily tools, not just resume keywords</div></div></div>
+
+<div class="mi" onclick="t(this)"><div class="mh"><div class="dots"><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div><div class="d f"></div></div><div class="mr"><div class="rl">Stand Out</div><h3>Willingness and ability to learn quickly and solve advanced problems</h3></div><span class="ma">&#9660;</span></div><div class="md"><ul>
+<li><span class="ev">Career trajectory proves it:</span> NOC Technician → Systems Engineer → NOC Engineer → Sr. NOC → Ops Leader → Sr. Solutions Architect in 12 years</li>
+<li>Taught himself Python, built a multi-agent AI system, algorithmic trading platform, and vector DB knowledge base</li>
+<li>Went from zero PagerDuty knowledge to implementing it as IoT's first automation platform</li>
+<li>Completed 3 tool migrations — each required learning new platforms under deadline pressure</li>
+<li><span class="ev">ai-os demonstrates:</span> self-directed learning of LLMs, vector embeddings, MCP protocol, agent architectures</li>
+</ul><div class="sn">Defining trait — Travis learns by building, and he builds fast</div></div></div>
+
+</div>
+
+<div class="sec" id="why">
+<h2 class="st">Why <span>NVIDIA</span></h2>
+<div class="ws">
+<h3>I solve the problems that nobody else has solved yet. That's what this role asks for.</h3>
+<p>The job description says NVIDIA's mission is to <strong>"solve the problems that nobody else has solved yet."</strong> That's what I've done at every company. At InsideSales, I helped stand up a 1,000-server data center in two weeks. At Cisco, I was the person who said "we need PagerDuty" and then made it happen — from POV to production — when nobody had done incident automation before. At BigPanda, I help enterprises solve alert noise problems they've struggled with for years.</p>
+<p><strong>I'm not a traditional HPC person.</strong> I'm honest about that. But this role is on the Partner Network team — it's about <strong>guiding partners in adopting end-to-end Agentic AI solutions</strong>, delivering demos, running proof-of-concepts, and solving complex problems at the intersection of compute, networking, and software. That's Solutions Architecture. That's what I do today.</p>
+<p><strong>What I bring that HPC specialists might not:</strong> I've spent 12 years in operations. I know how systems fail. I know how to design for resilience, not just performance. I know how to talk to customers who are frustrated and turn them into advocates. And I'm building AI systems myself — my ai-os project uses local LLMs, vector databases, multi-agent orchestration, and autonomous operations. I understand the technology because I use it.</p>
+<p><strong>I learn by building.</strong> Give me a GPU cluster and a problem, and I'll figure it out. My career proves it — every role has been a step into territory I hadn't covered before, and every time I've delivered.</p>
+</div></div>
+
+<div class="footer">Travis Yeo &bull; <a href="mailto:yeoda87@gmail.com">yeoda87@gmail.com</a> &bull; (678) 982-4958 &bull; <a href="https://linkedin.com/in/travis-yeo-8146b714">LinkedIn</a> &bull; <a href="https://github.com/yeoda87">GitHub</a></div>
+
+<script>
+document.querySelectorAll('.tb').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')})});
+function t(e){e.classList.toggle('ex')}
+</script>
+</body>
+</html>
